@@ -1,0 +1,20 @@
+# Segredos
+.env
+*.pem
+
+# Java / Maven
+backend/target/
+HELP.md
+
+# Node / Front-end
+frontend/node_modules/
+frontend/dist/
+
+# IDEs e sistema
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
