@@ -1,26 +1,36 @@
 import "@fontsource-variable/inter"
 import "@fontsource-variable/fraunces"
 
+import { QueryClientProvider } from "@tanstack/react-query"
 import { BrowserRouter, Route, Routes } from "react-router-dom"
 
+import { PaginaLogin } from "@/features/autenticacao/PaginaLogin"
+import { RotaProtegida } from "@/features/autenticacao/RotaProtegida"
 import { PaginaDashboard } from "@/features/dashboard/PaginaDashboard"
 import { PaginaTrilhas } from "@/features/trilhas/PaginaTrilhas"
 import { LayoutPrincipal } from "@/layout/LayoutPrincipal"
 import { PaginaNaoEncontrada } from "@/layout/PaginaNaoEncontrada"
+import { queryClient } from "@/services/queryClient"
 import { ProvedorTema } from "@/tema/ProvedorTema"
 
 export default function App() {
   return (
-    <ProvedorTema>
-      <BrowserRouter>
-        <Routes>
-          <Route element={<LayoutPrincipal />}>
-            <Route index element={<PaginaDashboard />} />
-            <Route path="trilhas" element={<PaginaTrilhas />} />
-            <Route path="*" element={<PaginaNaoEncontrada />} />
-          </Route>
-        </Routes>
-      </BrowserRouter>
-    </ProvedorTema>
+    <QueryClientProvider client={queryClient}>
+      <ProvedorTema>
+        <BrowserRouter>
+          <Routes>
+            <Route path="/login" element={<PaginaLogin />} />
+
+            <Route element={<RotaProtegida />}>
+              <Route element={<LayoutPrincipal />}>
+                <Route index element={<PaginaDashboard />} />
+                <Route path="trilhas" element={<PaginaTrilhas />} />
+                <Route path="*" element={<PaginaNaoEncontrada />} />
+              </Route>
+            </Route>
+          </Routes>
+        </BrowserRouter>
+      </ProvedorTema>
+    </QueryClientProvider>
   )
 }

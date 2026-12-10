@@ -1,6 +1,7 @@
 import { GraduationCap, LayoutDashboard, Route } from "lucide-react"
 import { NavLink } from "react-router-dom"
 
+import { AreaUsuario } from "@/features/autenticacao/AreaUsuario"
 import { cn } from "@/lib/utils"
 
 // Apenas o que ja existe; novos itens entram conforme as funcionalidades forem criadas
@@ -44,6 +45,8 @@ export function BarraLateral({ aoNavegar }: BarraLateralProps) {
           </NavLink>
         ))}
       </nav>
+
+      <AreaUsuario />
     </div>
   )
 }
