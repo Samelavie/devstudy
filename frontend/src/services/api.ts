@@ -100,6 +100,9 @@ async function requisitar<T>(
 export const api = {
   get: <T>(caminho: string) => requisitar<T>("GET", caminho),
   post: <T>(caminho: string, corpo?: unknown) => requisitar<T>("POST", caminho, { corpo }),
+  put: <T>(caminho: string, corpo?: unknown) => requisitar<T>("PUT", caminho, { corpo }),
+  patch: <T>(caminho: string, corpo?: unknown) => requisitar<T>("PATCH", caminho, { corpo }),
+  delete: <T>(caminho: string) => requisitar<T>("DELETE", caminho),
   postFormulario: <T>(caminho: string, campos: Record<string, string>) =>
     requisitar<T>("POST", caminho, { formulario: campos }),
 }
