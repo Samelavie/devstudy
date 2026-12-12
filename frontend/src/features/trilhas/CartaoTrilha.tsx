@@ -1,4 +1,5 @@
-import { ArrowDown, ArrowUp, Pencil, Trash2 } from "lucide-react"
+import { ArrowDown, ArrowUp, ChevronRight, Pencil, Trash2 } from "lucide-react"
+import { Link } from "react-router-dom"
 
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
@@ -35,7 +36,9 @@ export function CartaoTrilha({
 
         <div className="min-w-0 flex-1 space-y-1">
           <h2 className="truncate font-serif text-lg font-semibold leading-tight" title={trilha.titulo}>
-            {trilha.titulo}
+            <Link to={`/trilhas/${trilha.id}`} className="hover:underline">
+              {trilha.titulo}
+            </Link>
           </h2>
           {trilha.descricao ? (
             <p className="line-clamp-2 text-sm text-muted-foreground">{trilha.descricao}</p>
@@ -44,7 +47,13 @@ export function CartaoTrilha({
           )}
         </div>
 
-        <div className="flex shrink-0 items-center gap-1">
+        <div className="flex shrink-0 flex-wrap items-center justify-end gap-1">
+          <Button variant="outline" size="sm" asChild>
+            <Link to={`/trilhas/${trilha.id}`}>
+              Módulos
+              <ChevronRight />
+            </Link>
+          </Button>
           <Button
             variant="ghost"
             size="icon-sm"

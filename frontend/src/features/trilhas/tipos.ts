@@ -11,3 +11,9 @@ export interface DadosTrilha {
   titulo: string
   descricao: string
 }
+
+/** O que sera apagado em cascata se a trilha for excluida. */
+export interface ImpactoExclusaoTrilha {
+  modulos: number
+  conteudos: number
+}

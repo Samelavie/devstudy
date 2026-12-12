@@ -3,10 +3,12 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import type { DadosTrilha, Trilha } from "./tipos"
 import {
   atualizarTrilha,
+  buscarTrilha,
   CHAVE_TRILHAS,
   criarTrilha,
   excluirTrilha,
   listarTrilhas,
+  obterImpactoExclusao,
   reordenarTrilhas,
 } from "./trilhasApi"
 
@@ -14,6 +16,24 @@ export function useTrilhas() {
   return useQuery({
     queryKey: CHAVE_TRILHAS,
     queryFn: listarTrilhas,
+  })
+}
+
+export function useTrilha(id: string) {
+  return useQuery({
+    queryKey: [...CHAVE_TRILHAS, id],
+    queryFn: () => buscarTrilha(id),
+    enabled: !!id,
+  })
+}
+
+/** Contagem do que sera apagado junto com a trilha; so consulta enquanto a confirmacao esta aberta. */
+export function useImpactoExclusaoTrilha(id: string | undefined, habilitado: boolean) {
+  return useQuery({
+    queryKey: [...CHAVE_TRILHAS, id, "impacto"],
+    queryFn: () => obterImpactoExclusao(id as string),
+    enabled: habilitado && !!id,
+    gcTime: 0,
   })
 }
 

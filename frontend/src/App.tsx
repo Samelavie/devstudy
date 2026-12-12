@@ -8,6 +8,7 @@ import { PaginaLogin } from "@/features/autenticacao/PaginaLogin"
 import { RotaProtegida } from "@/features/autenticacao/RotaProtegida"
 import { PaginaDashboard } from "@/features/dashboard/PaginaDashboard"
 import { PaginaTrilhas } from "@/features/trilhas/PaginaTrilhas"
+import { PaginaModulos } from "@/features/modulos/PaginaModulos"
 import { LayoutPrincipal } from "@/layout/LayoutPrincipal"
 import { PaginaNaoEncontrada } from "@/layout/PaginaNaoEncontrada"
 import { queryClient } from "@/services/queryClient"
@@ -25,6 +26,7 @@ export default function App() {
               <Route element={<LayoutPrincipal />}>
                 <Route index element={<PaginaDashboard />} />
                 <Route path="trilhas" element={<PaginaTrilhas />} />
+                <Route path="trilhas/:trilhaId" element={<PaginaModulos />} />
                 <Route path="*" element={<PaginaNaoEncontrada />} />
               </Route>
             </Route>

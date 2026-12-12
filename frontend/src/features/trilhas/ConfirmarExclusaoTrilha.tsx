@@ -12,13 +12,25 @@ import {
 import { Button } from "@/components/ui/button"
 import { ErroApi } from "@/services/api"
 
-import type { Trilha } from "./tipos"
-import { useExcluirTrilha } from "./useTrilhas"
+import type { ImpactoExclusaoTrilha, Trilha } from "./tipos"
+import { useExcluirTrilha, useImpactoExclusaoTrilha } from "./useTrilhas"
 
 interface ConfirmarExclusaoTrilhaProps {
   aberto: boolean
   trilha: Trilha | null
   aoMudarAberto: (aberto: boolean) => void
+}
+
+function plural(quantidade: number, singular: string, pluralDaPalavra: string): string {
+  return `${quantidade} ${quantidade === 1 ? singular : pluralDaPalavra}`
+}
+
+function resumoDoImpacto(impacto: ImpactoExclusaoTrilha): string {
+  if (impacto.modulos === 0) return "Ela não tem módulos."
+  return (
+    `Serão apagados junto ${plural(impacto.modulos, "módulo", "módulos")} ` +
+    `e ${plural(impacto.conteudos, "conteúdo", "conteúdos")}.`
+  )
 }
 
 export function ConfirmarExclusaoTrilha({
@@ -27,6 +39,10 @@ export function ConfirmarExclusaoTrilha({
   aoMudarAberto,
 }: ConfirmarExclusaoTrilhaProps) {
   const excluir = useExcluirTrilha()
+  const impacto = useImpactoExclusaoTrilha(
+    trilha?.id,
+    aberto && !excluir.isPending && !excluir.isSuccess,
+  )
 
   function mudarAberto(novoValor: boolean) {
     if (excluir.isPending) return
@@ -46,14 +62,22 @@ export function ConfirmarExclusaoTrilha({
       : "Não foi possível excluir. Tente novamente."
     : null
 
+  let resumo: string
+  if (impacto.data) {
+    resumo = resumoDoImpacto(impacto.data)
+  } else if (impacto.isError) {
+    resumo = "Os módulos e conteúdos dela também serão apagados."
+  } else {
+    resumo = "Verificando o que será apagado..."
+  }
+
   return (
     <AlertDialog open={aberto} onOpenChange={mudarAberto}>
       <AlertDialogContent>
         <AlertDialogHeader>
           <AlertDialogTitle>Excluir trilha?</AlertDialogTitle>
           <AlertDialogDescription>
-            A trilha “{trilha?.titulo}” será excluída, junto com todos os módulos e conteúdos dela.
-            Essa ação não pode ser desfeita.
+            A trilha “{trilha?.titulo}” será excluída. {resumo} Essa ação não pode ser desfeita.
           </AlertDialogDescription>
         </AlertDialogHeader>
 
@@ -67,7 +91,11 @@ export function ConfirmarExclusaoTrilha({
           <Button variant="outline" onClick={() => mudarAberto(false)} disabled={excluir.isPending}>
             Cancelar
           </Button>
-          <Button variant="destructive" onClick={confirmar} disabled={excluir.isPending}>
+          <Button
+            variant="destructive"
+            onClick={confirmar}
+            disabled={excluir.isPending || impacto.isLoading}
+          >
             {excluir.isPending && <Loader2 className="animate-spin" />}
             Excluir
           </Button>
