@@ -3,6 +3,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import type { DadosModulo, Modulo } from "./tipos"
 import {
   atualizarModulo,
+  buscarModulo,
   chaveModulos,
   criarModulo,
   excluirModulo,
@@ -15,6 +16,14 @@ export function useModulos(trilhaId: string) {
     queryKey: chaveModulos(trilhaId),
     queryFn: () => listarModulos(trilhaId),
     enabled: !!trilhaId,
+  })
+}
+
+export function useModulo(id: string) {
+  return useQuery({
+    queryKey: ["modulos", "detalhe", id],
+    queryFn: () => buscarModulo(id),
+    enabled: !!id,
   })
 }
 

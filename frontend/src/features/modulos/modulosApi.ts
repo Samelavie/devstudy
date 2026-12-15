@@ -11,6 +11,10 @@ export function listarModulos(trilhaId: string): Promise<Modulo[]> {
   return api.get<Modulo[]>(`/api/trilhas/${trilhaId}/modulos`)
 }
 
+export function buscarModulo(id: string): Promise<Modulo> {
+  return api.get<Modulo>(`/api/modulos/${id}`)
+}
+
 export function criarModulo(trilhaId: string, dados: DadosModulo): Promise<Modulo> {
   return api.post<Modulo>(`/api/trilhas/${trilhaId}/modulos`, dados)
 }

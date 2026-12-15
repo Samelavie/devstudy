@@ -1,4 +1,5 @@
-import { ArrowDown, ArrowUp, Pencil, Trash2 } from "lucide-react"
+import { ArrowDown, ArrowUp, ChevronRight, Pencil, Trash2 } from "lucide-react"
+import { Link } from "react-router-dom"
 
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
@@ -26,6 +27,8 @@ export function CartaoModulo({
   aoEditar,
   aoExcluir,
 }: CartaoModuloProps) {
+  const destino = `/trilhas/${modulo.trilhaId}/modulos/${modulo.id}`
+
   return (
     <Card>
       <CardContent className="flex items-start gap-4">
@@ -35,7 +38,9 @@ export function CartaoModulo({
 
         <div className="min-w-0 flex-1 space-y-1">
           <h2 className="truncate font-serif text-lg font-semibold leading-tight" title={modulo.titulo}>
-            {modulo.titulo}
+            <Link to={destino} className="hover:underline">
+              {modulo.titulo}
+            </Link>
           </h2>
           {modulo.descricao ? (
             <p className="line-clamp-2 text-sm text-muted-foreground">{modulo.descricao}</p>
@@ -44,7 +49,13 @@ export function CartaoModulo({
           )}
         </div>
 
-        <div className="flex shrink-0 items-center gap-1">
+        <div className="flex shrink-0 flex-wrap items-center justify-end gap-1">
+          <Button variant="outline" size="sm" asChild>
+            <Link to={destino}>
+              Conteúdos
+              <ChevronRight />
+            </Link>
+          </Button>
           <Button
             variant="ghost"
             size="icon-sm"
